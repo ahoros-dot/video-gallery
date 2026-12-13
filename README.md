@@ -103,7 +103,7 @@ Instagram の CDN は画像に **`cross-origin-resource-policy: same-origin`** �
 |---|---|
 | ワークフロー | `.github/workflows/fetch-covers.yml` |
 | スクリプト | `scripts/fetch-covers.mjs` |
-| 実行タイミング | `data/videos.json` の更新時（＋毎日 06:17 JST の保険、手動実行も可） |
+| 実行タイミング | `data/videos.json` の更新時（手動実行も可。毎日の定期実行は置かない方針、下記の注を参照） |
 | 保存先 | `covers/<ショートコード>.jpg` |
 
 動画を追加して同期すると、**約2分半後**にカバーが取り込まれ、さらに Pages の再ビルドを経て
@@ -121,6 +121,10 @@ Instagram の CDN は画像に **`cross-origin-resource-policy: same-origin`** �
 結果として、動画を続けて追加しても**カバーのコミットは最後の1つだけ**になります。
 `concurrency.cancel-in-progress: true` と、checkout より前に置いた `sleep` の組み合わせで
 実現しています（待ってから checkout するので、待機中に増えた分もまとめて処理できます）。
+
+> 毎日の定期実行（schedule）は置かない方針です（2026-12-13）。公開リポジトリで 60 日間変更がないと、
+> GitHub が定期実行つきのワークフローを丸ごと止め、push でも動かなくなるためです。
+> カバーが入らなかったときは Actions →「カバー画像の取得」→ Run workflow で手動実行してください。
 
 取得済みのファイルは再取得しません。取り直したいときは `covers/` から該当ファイルを消して
 ワークフローを再実行します。非公開・削除済みの投稿は取得できず、プレースホルダのままになります。
